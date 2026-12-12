@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.76, 0.51, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.12, 0.18, 0.23, 1)
+metallic = 0.4
+
+[sub_resource type="BoxMesh" id="Top"]
+material = SubResource("Wood")
+size = Vector3(2.4, 0.1, 1.05)
+
+[sub_resource type="BoxShape3D" id="Surface"]
+size = Vector3(2.4, 0.1, 1.05)
+
+[sub_resource type="BoxMesh" id="Leg"]
+material = SubResource("Metal")
+size = Vector3(0.1, 0.86, 0.1)
+
+[sub_resource type="BoxShape3D" id="Support"]
+size = Vector3(0.1, 0.86, 0.1)
+
+[node name="Table" type="StaticBody3D"]
+
+[node name="Surface" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.91, 0)
+shape = SubResource("Surface")
+
+[node name="Top" type="MeshInstance3D" parent="Surface"]
+mesh = SubResource("Top")
+
+[node name="Support1" type="CollisionShape3D" parent="."]
+position = Vector3(-1.05, 0.43, -0.4)
+shape = SubResource("Support")
+
+[node name="Leg" type="MeshInstance3D" parent="Support1"]
+mesh = SubResource("Leg")
+
+[node name="Support2" type="CollisionShape3D" parent="."]
+position = Vector3(-1.05, 0.43, 0.4)
+shape = SubResource("Support")
+
+[node name="Leg" type="MeshInstance3D" parent="Support2"]
+mesh = SubResource("Leg")
+
+[node name="Support3" type="CollisionShape3D" parent="."]
+position = Vector3(1.05, 0.43, -0.4)
+shape = SubResource("Support")
+
+[node name="Leg" type="MeshInstance3D" parent="Support3"]
+mesh = SubResource("Leg")
+
+[node name="Support4" type="CollisionShape3D" parent="."]
+position = Vector3(1.05, 0.43, 0.4)
+shape = SubResource("Support")
+
+[node name="Leg" type="MeshInstance3D" parent="Support4"]
+mesh = SubResource("Leg")

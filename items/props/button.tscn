@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="M0"]
+albedo_color = Color(0.129, 0.188, 0.267, 1)
+
+[sub_resource type="BoxMesh" id="B0"]
+material = SubResource("M0")
+size = Vector3(4, 1.4, 4)
+
+[sub_resource type="StandardMaterial3D" id="M1"]
+albedo_color = Color(0.937, 0.282, 0.235, 1)
+
+[sub_resource type="BoxMesh" id="B1"]
+material = SubResource("M1")
+size = Vector3(2.8, 0.8, 2.8)
+
+[node name="Button" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("B0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, 0)
+mesh = SubResource("B1")

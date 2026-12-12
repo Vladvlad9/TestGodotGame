@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/chest/chest.tscn" id="7_chest"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "chest"
+category = "Мебель"
+rarity = "Необычный"
+use_sound = ExtResource("sound_use")
+weight_kg = 8
+price = 0
+actions = 1090
+item_name = "Сундук"
+required_id = "brass"
+description = "Латунный замок. Ключ лежит на краю стола."
+model = ExtResource("7_chest")
+model_size = 0.56
+color = Color(1, 0.75, 0.08, 1)
+is_container = true
+container_slots = 18
+container_max_weight = 50.0

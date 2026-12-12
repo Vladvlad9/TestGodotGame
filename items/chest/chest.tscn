@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.52, 0.24, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(1, 0.67, 0.16, 1)
+metallic = 0.45
+
+[sub_resource type="BoxMesh" id="Panel"]
+material = SubResource("Wood")
+
+[sub_resource type="BoxMesh" id="Trim"]
+material = SubResource("Brass")
+
+[node name="Chest" type="Node3D"]
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0)
+scale = Vector3(0.54, 0.04, 0.36)
+mesh = SubResource("Panel")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.15, 0.165)
+scale = Vector3(0.54, 0.22, 0.03)
+mesh = SubResource("Panel")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.15, -0.165)
+scale = Vector3(0.54, 0.22, 0.03)
+mesh = SubResource("Panel")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.255, 0.15, 0)
+scale = Vector3(0.03, 0.22, 0.3)
+mesh = SubResource("Panel")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.255, 0.15, 0)
+scale = Vector3(0.03, 0.22, 0.3)
+mesh = SubResource("Panel")
+
+[node name="Lid" type="Node3D" parent="."]
+position = Vector3(0, 0.26, -0.19)
+
+[node name="Cover" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0.03, 0.19)
+scale = Vector3(0.56, 0.06, 0.38)
+mesh = SubResource("Panel")
+
+[node name="Latch" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, -0.015, 0.39)
+scale = Vector3(0.065, 0.1, 0.02)
+mesh = SubResource("Trim")

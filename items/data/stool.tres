@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/props/stool.tscn" id="pStool"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "stool"
+category = "Мебель"
+use_sound = ExtResource("sound_use")
+weight_kg = 3
+price = 0
+model = ExtResource("pStool")
+model_size = 0.5
+actions = 512
+item_name = "Табурет"

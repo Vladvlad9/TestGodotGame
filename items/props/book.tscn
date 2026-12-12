@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="M0"]
+albedo_color = Color(0.6, 0.325, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="B0"]
+material = SubResource("M0")
+size = Vector3(4, 0.65, 3)
+
+[sub_resource type="StandardMaterial3D" id="M1"]
+albedo_color = Color(1.0, 0.937, 0.816, 1)
+
+[sub_resource type="BoxMesh" id="B1"]
+material = SubResource("M1")
+size = Vector3(3.8, 0.12, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="M2"]
+albedo_color = Color(0.129, 0.188, 0.267, 1)
+
+[sub_resource type="BoxMesh" id="B2"]
+material = SubResource("M2")
+size = Vector3(0.08, 0.04, 2)
+
+[sub_resource type="StandardMaterial3D" id="M3"]
+albedo_color = Color(0.129, 0.188, 0.267, 1)
+
+[sub_resource type="BoxMesh" id="B3"]
+material = SubResource("M3")
+size = Vector3(0.08, 0.04, 2)
+
+[sub_resource type="StandardMaterial3D" id="M4"]
+albedo_color = Color(0.129, 0.188, 0.267, 1)
+
+[sub_resource type="BoxMesh" id="B4"]
+material = SubResource("M4")
+size = Vector3(0.08, 0.04, 2)
+
+[sub_resource type="StandardMaterial3D" id="M5"]
+albedo_color = Color(0.129, 0.188, 0.267, 1)
+
+[sub_resource type="BoxMesh" id="B5"]
+material = SubResource("M5")
+size = Vector3(0.08, 0.04, 2)
+
+[sub_resource type="StandardMaterial3D" id="M6"]
+albedo_color = Color(0.129, 0.188, 0.267, 1)
+
+[sub_resource type="BoxMesh" id="B6"]
+material = SubResource("M6")
+size = Vector3(0.08, 0.04, 2)
+
+[node name="Book" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("B0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("B1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.44, 0)
+mesh = SubResource("B2")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5, 0.44, 0)
+mesh = SubResource("B3")
+
+[node name="Part4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.44, 0)
+mesh = SubResource("B4")
+
+[node name="Part5" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.44, 0)
+mesh = SubResource("B5")
+
+[node name="Part6" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.44, 0)
+mesh = SubResource("B6")

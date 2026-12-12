@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/props/book.tscn" id="pBook"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "note"
+category = "Документы"
+use_sound = ExtResource("sound_use")
+weight_kg = 0.1
+price = 0
+model = ExtResource("pBook")
+model_size = 0.4
+actions = 96
+item_name = "Записка"
+written_text = "Ключ лежит перед кружкой.\nПодберите его и подойдите к сундуку."
+description = "Записка на кожаной обложке."

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b4jt8jsl6h3ok"]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://world/platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://items/lamp/lamp.tscn" id="3_lamp"]
+[ext_resource type="PackedScene" path="res://world/table.tscn" id="4_table"]
+[ext_resource type="PackedScene" path="res://items/cube/cube.tscn" id="5_cube"]
+[ext_resource type="Resource" path="res://items/data/coffee_mug.tres" id="data_coffee_mug"]
+[ext_resource type="Resource" path="res://items/data/red_cube.tres" id="data_red_cube"]
+[ext_resource type="Resource" path="res://items/data/chest.tres" id="data_chest"]
+[ext_resource type="Resource" path="res://items/data/brass.tres" id="data_brass"]
+[ext_resource type="Resource" path="res://items/data/note.tres" id="data_note"]
+[ext_resource type="Resource" path="res://items/data/button.tres" id="data_button"]
+[ext_resource type="Resource" path="res://items/data/robot.tres" id="data_robot"]
+[ext_resource type="Resource" path="res://items/data/stool.tres" id="data_stool"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.2, 0.52, 0.87, 1)
+sky_horizon_color = Color(0.85, 0.94, 1, 1)
+ground_bottom_color = Color(0.46, 0.63, 0.79, 1)
+ground_horizon_color = Color(0.85, 0.94, 1, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.92, 1, 1)
+ambient_light_energy = 0.55
+
+[node name="Main" type="Node3D" unique_id=528028437]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1009084686]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=471103146]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Platform" parent="." unique_id=145735482 instance=ExtResource("2_platform")]
+
+[node name="Player" parent="." unique_id=113631464 instance=ExtResource("1_player")]
+
+[node name="Lamp" parent="." unique_id=1752684777 instance=ExtResource("3_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, -1.55)
+
+[node name="Table" parent="." unique_id=1876602816 instance=ExtResource("4_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.85)
+
+[node name="BlueCube" parent="." unique_id=953060754 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.165, -1.85)
+item_data = ExtResource("data_coffee_mug")
+
+[node name="RedCube" parent="." unique_id=1165710193 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.165, -1.85)
+item_data = ExtResource("data_red_cube")
+
+[node name="Chest" parent="." unique_id=354299140 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.12, -1.85)
+item_data = ExtResource("data_chest")
+
+[node name="Key" parent="." instance=ExtResource("5_cube")]
+position = Vector3(-0.38, 0.98, -1.51)
+item_data = ExtResource("data_brass")
+
+[node name="SideTable" parent="." instance=ExtResource("4_table")]
+position = Vector3(2, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Book" parent="." instance=ExtResource("5_cube")]
+position = Vector3(2, 1, -0.76)
+item_data = ExtResource("data_note")
+
+[node name="Button" parent="." instance=ExtResource("5_cube")]
+position = Vector3(1.81, 1.043, 0)
+item_data = ExtResource("data_button")
+use_target = NodePath("../Lamp")
+
+[node name="Robot" parent="." instance=ExtResource("5_cube")]
+position = Vector3(2, 1.31, 0.75)
+item_data = ExtResource("data_robot")
+
+[node name="Stool" parent="." instance=ExtResource("5_cube")]
+position = Vector3(-1.6, 0.25, 0.35)
+item_data = ExtResource("data_stool")

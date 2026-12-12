@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://world/floor.gdshader" id="2_grid"]
+
+[sub_resource type="ShaderMaterial" id="Grid"]
+shader = ExtResource("2_grid")
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+material = SubResource("Grid")
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="Boundary"]
+size = Vector3(10, 12, 0.2)
+
+[node name="Platform" type="StaticBody3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh")
+
+[node name="Ground" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("FloorShape")
+
+[node name="North" type="CollisionShape3D" parent="."]
+position = Vector3(0, 6, -5.1)
+shape = SubResource("Boundary")
+
+[node name="South" type="CollisionShape3D" parent="."]
+position = Vector3(0, 6, 5.1)
+shape = SubResource("Boundary")
+
+[node name="East" type="CollisionShape3D" parent="."]
+position = Vector3(5.1, 6, 0)
+rotation_degrees = Vector3(0, 90, 0)
+shape = SubResource("Boundary")
+
+[node name="West" type="CollisionShape3D" parent="."]
+position = Vector3(-5.1, 6, 0)
+rotation_degrees = Vector3(0, 90, 0)
+shape = SubResource("Boundary")

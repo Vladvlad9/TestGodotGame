@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/props/robot.tscn" id="pRobot"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "robot"
+category = "Электроника"
+rarity = "Необычный"
+use_sound = ExtResource("sound_use")
+weight_kg = 4
+price = 0
+model = ExtResource("pRobot")
+model_size = 0.7
+actions = 4104
+item_name = "Робот"
+dialogue = "Привет! Я могу освещать стол.\nКрасная кнопка управляет лампой у сундука."

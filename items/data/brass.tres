@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="AudioStream" path="res://items/audio/pickup.tres" id="sound_pickup"]
+[ext_resource type="AudioStream" path="res://items/audio/impact.tres" id="sound_impact"]
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/props/key.tscn" id="pKey"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "brass"
+category = "Ключи"
+rarity = "Редкий"
+can_sell = false
+can_drop = false
+pickup_sound = ExtResource("sound_pickup")
+drop_sound = ExtResource("sound_impact")
+use_sound = ExtResource("sound_use")
+weight_kg = 0.05
+price = 0
+model = ExtResource("pKey")
+model_size = 0.31
+actions = 193
+item_name = "Ключ"
+description = "Латунный ключ от сундука."

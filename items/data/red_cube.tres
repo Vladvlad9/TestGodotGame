@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="AudioStream" path="res://items/audio/pickup.tres" id="sound_pickup"]
+[ext_resource type="AudioStream" path="res://items/audio/impact.tres" id="sound_impact"]
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "red_cube"
+category = "Ресурсы"
+max_stack = 10
+pickup_sound = ExtResource("sound_pickup")
+drop_sound = ExtResource("sound_impact")
+use_sound = ExtResource("sound_use")
+weight_kg = 1
+price = 0
+actions = 196
+item_name = "Кубик"
+description = "Зажмите ЛКМ и перемещайте кубик мышью."
