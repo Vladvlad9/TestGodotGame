@@ -159,6 +159,7 @@ func perform(action: int, player) -> void:
 		OPEN:
 			if storage:
 				player.inventory_ui.open_storage(self)
+				_report(action)
 				return
 			item.get_node("Opening").toggle()
 			wear = not item.get_node("Opening").opened
@@ -224,12 +225,18 @@ func perform(action: int, player) -> void:
 			set_full(true)
 			player.notify_player("Налито %d мл воды" % data.capacity_ml)
 
+	if action in [READ, INSPECT, USE] or (action == OPEN and not wear):
+		_report(action)
 	if action & (USE | POWER | OPEN | FILL | CONSUME | INSTALL | SIT):
 		play_sound(data.use_sound)
 	if wear and durability > 0:
 		durability -= 1
 		if broken():
 			player.notify_player(data.item_name + " — прочность исчерпана")
+
+
+func _report(action: int) -> void:
+	get_tree().call_group("order_journals", "record_action", item, action)
 
 
 func set_full(value: bool) -> void:

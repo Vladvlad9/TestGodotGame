@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="OrderTask" format=3]
+
+[ext_resource type="Script" path="res://orders/task.gd" id="1"]
+[ext_resource type="Resource" path="res://items/data/brass.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "Подобрать ключ и оставить в инвентаре"
+kind = 0
+item = ExtResource("2")
+

@@ -5,14 +5,19 @@
 [ext_resource type="PackedScene" path="res://items/lamp/lamp.tscn" id="3_lamp"]
 [ext_resource type="PackedScene" path="res://world/table.tscn" id="4_table"]
 [ext_resource type="PackedScene" path="res://items/cube/cube.tscn" id="5_cube"]
+[ext_resource type="Script" uid="uid://bew5scemrxuse" path="res://addons/blockout/blockout_box.gd" id="14_w48qg"]
 [ext_resource type="Resource" path="res://items/data/brass.tres" id="data_brass"]
 [ext_resource type="Resource" path="res://items/data/button.tres" id="data_button"]
 [ext_resource type="Resource" path="res://items/data/chest.tres" id="data_chest"]
-[ext_resource type="Resource" path="res://items/data/coffee_mug.tres" id="data_coffee_mug"]
+[ext_resource type="Resource" uid="uid://vvd4jbo8o4oq" path="res://items/data/coffee_mug.tres" id="data_coffee_mug"]
 [ext_resource type="Resource" path="res://items/data/note.tres" id="data_note"]
-[ext_resource type="Resource" path="res://items/data/red_cube.tres" id="data_red_cube"]
+[ext_resource type="Resource" uid="uid://b5tm32v1l2n6k" path="res://items/data/red_cube.tres" id="data_red_cube"]
 [ext_resource type="Resource" path="res://items/data/robot.tres" id="data_robot"]
 [ext_resource type="Resource" path="res://items/data/stool.tres" id="data_stool"]
+
+[ext_resource type="Script" path="res://orders/journal.gd" id="orders"]
+[ext_resource type="Resource" path="res://orders/data/apartment_14.tres" id="first_order"]
+[ext_resource type="Script" path="res://orders/order.gd" id="order_type"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.2, 0.52, 0.87, 1)
@@ -92,3 +97,18 @@ item_data = ExtResource("data_robot")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.25, 0.35)
 mass = 3.0
 item_data = ExtResource("data_stool")
+
+[node name="Wall" type="StaticBody3D" parent="." unique_id=1317865701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
+script = ExtResource("14_w48qg")
+size = Vector3(5, 3, 0.2)
+
+[node name="Cube" parent="." unique_id=34265933 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21420193, 0.41970608, -3.9659324)
+mass = 3.0
+item_data = ExtResource("data_stool")
+
+[node name="Orders" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("orders")
+orders = Array[ExtResource("order_type")]([ExtResource("first_order")])

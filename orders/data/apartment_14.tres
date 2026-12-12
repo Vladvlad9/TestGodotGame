@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WorkOrder" format=3]
+
+[ext_resource type="Script" path="res://orders/order.gd" id="1"]
+[ext_resource type="Script" path="res://orders/task.gd" id="2"]
+[ext_resource type="Resource" path="res://orders/tasks/key.tres" id="3"]
+[ext_resource type="Resource" path="res://orders/tasks/pack_mug.tres" id="4"]
+[ext_resource type="Resource" path="res://orders/tasks/read_note.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+title = "Квартира № 14"
+customer = "Александр Петрович"
+description = "Откройте замок ключом. Уберите кружку в сундук. Записка лежит на боковом столе."
+reward = 350
+tasks = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])

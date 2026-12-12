@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="OrderTask" format=3]
+
+[ext_resource type="Script" path="res://orders/task.gd" id="1"]
+[ext_resource type="Resource" path="res://items/data/coffee_mug.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "Положить кружку в сундук"
+kind = 1
+item = ExtResource("2")
+container_path = NodePath("Chest")
