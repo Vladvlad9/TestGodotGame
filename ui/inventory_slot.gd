@@ -17,7 +17,7 @@ func _hover(value: bool) -> void:
 
 func _draw() -> void:
 	var stack = ui.stack_at(index)
-	var selected: bool = ui.opened and ui.selected == index
+	var selected: bool = ui.selected == index if ui.opened else ui.interaction.active_slot == index
 	var border := Color("58debd") if selected else Color("506876") if highlight else Color("334656")
 	var fill := Color("1b4545") if selected else Color("263c4b") if highlight else Color("152533ef")
 	draw_style_box(ui.box(fill, border, 9, 2 if selected else 1), Rect2(Vector2.ZERO, size))
@@ -67,7 +67,17 @@ func _symbol(data) -> void:
 			draw_string(ThemeDB.fallback_font,Vector2(-20,7),data.item_name.left(1),HORIZONTAL_ALIGNMENT_CENTER,40,21)
 
 
+var _select_on_release := false
+
+
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if not event.pressed:
+			if _select_on_release and Rect2(Vector2.ZERO, size).has_point(event.position):
+				ui.execute("select")
+			_select_on_release = false
+			return
+		_select_on_release = not ui.container and index < 9 and not event.double_click
 	if event is InputEventMouseButton and event.pressed:
 		ui.select(index)
 		if event.button_index == MOUSE_BUTTON_RIGHT:
@@ -78,6 +88,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _get_drag_data(_pos: Vector2) -> Variant:
+	_select_on_release = false
 	if not ui.stack_at(index):
 		return null
 	var preview := Label.new()

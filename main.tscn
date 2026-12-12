@@ -5,12 +5,12 @@
 [ext_resource type="PackedScene" path="res://items/lamp/lamp.tscn" id="3_lamp"]
 [ext_resource type="PackedScene" path="res://world/table.tscn" id="4_table"]
 [ext_resource type="PackedScene" path="res://items/cube/cube.tscn" id="5_cube"]
-[ext_resource type="Resource" path="res://items/data/coffee_mug.tres" id="data_coffee_mug"]
-[ext_resource type="Resource" path="res://items/data/red_cube.tres" id="data_red_cube"]
-[ext_resource type="Resource" path="res://items/data/chest.tres" id="data_chest"]
 [ext_resource type="Resource" path="res://items/data/brass.tres" id="data_brass"]
-[ext_resource type="Resource" path="res://items/data/note.tres" id="data_note"]
 [ext_resource type="Resource" path="res://items/data/button.tres" id="data_button"]
+[ext_resource type="Resource" path="res://items/data/chest.tres" id="data_chest"]
+[ext_resource type="Resource" path="res://items/data/coffee_mug.tres" id="data_coffee_mug"]
+[ext_resource type="Resource" path="res://items/data/note.tres" id="data_note"]
+[ext_resource type="Resource" path="res://items/data/red_cube.tres" id="data_red_cube"]
 [ext_resource type="Resource" path="res://items/data/robot.tres" id="data_robot"]
 [ext_resource type="Resource" path="res://items/data/stool.tres" id="data_stool"]
 
@@ -42,6 +42,7 @@ shadow_enabled = true
 [node name="Platform" parent="." unique_id=145735482 instance=ExtResource("2_platform")]
 
 [node name="Player" parent="." unique_id=113631464 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.13484907)
 
 [node name="Lamp" parent="." unique_id=1752684777 instance=ExtResource("3_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, -1.55)
@@ -51,6 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.85)
 
 [node name="BlueCube" parent="." unique_id=953060754 instance=ExtResource("5_cube")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.165, -1.85)
+mass = 0.3
 item_data = ExtResource("data_coffee_mug")
 
 [node name="RedCube" parent="." unique_id=1165710193 instance=ExtResource("5_cube")]
@@ -59,29 +61,34 @@ item_data = ExtResource("data_red_cube")
 
 [node name="Chest" parent="." unique_id=354299140 instance=ExtResource("5_cube")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.12, -1.85)
+mass = 8.0
 item_data = ExtResource("data_chest")
 
-[node name="Key" parent="." instance=ExtResource("5_cube")]
-position = Vector3(-0.38, 0.98, -1.51)
+[node name="Key" parent="." unique_id=1778629624 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.98, -1.51)
+mass = 0.05
 item_data = ExtResource("data_brass")
 
-[node name="SideTable" parent="." instance=ExtResource("4_table")]
-position = Vector3(2, 0, 0)
-rotation_degrees = Vector3(0, -90, 0)
+[node name="SideTable" parent="." unique_id=2035397094 instance=ExtResource("4_table")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 0)
 
-[node name="Book" parent="." instance=ExtResource("5_cube")]
-position = Vector3(2, 1, -0.76)
+[node name="Book" parent="." unique_id=107530295 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -0.76)
+mass = 0.1
 item_data = ExtResource("data_note")
 
-[node name="Button" parent="." instance=ExtResource("5_cube")]
-position = Vector3(1.81, 1.043, 0)
+[node name="Button" parent="." unique_id=1154654981 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.81, 1.043, 0)
+mass = 0.2
 item_data = ExtResource("data_button")
 use_target = NodePath("../Lamp")
 
-[node name="Robot" parent="." instance=ExtResource("5_cube")]
-position = Vector3(2, 1.31, 0.75)
+[node name="Robot" parent="." unique_id=1638665482 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.31, 0.75)
+mass = 4.0
 item_data = ExtResource("data_robot")
 
-[node name="Stool" parent="." instance=ExtResource("5_cube")]
-position = Vector3(-1.6, 0.25, 0.35)
+[node name="Stool" parent="." unique_id=1079842370 instance=ExtResource("5_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.25, 0.35)
+mass = 3.0
 item_data = ExtResource("data_stool")

@@ -26,7 +26,7 @@ const Pack = preload("res://player/inventory.gd")
 @onready var inventory_ui = $"../../InventoryUI"
 var _pending_slot := -1
 var _pending_action := ""
-@onready var other_hand: GrabComponent = $"../LeftGrab"
+var active_slot := -1
 @onready var placement = $"../Placement"
 @onready var inspect_view = $"../../Inspect"
 @onready var camera: Camera3D = get_parent()
@@ -34,6 +34,7 @@ var _pending_action := ""
 
 func _ready() -> void:
 	add_exception(owner)
+	pack.changed.connect(_sync_slot)
 	action_menu.chosen.connect(_queue_choice)
 
 
@@ -41,16 +42,62 @@ func _queue_choice(id: String) -> void:
 	_chosen_id = id
 
 
-func switch_hand() -> void:
-	if placement.ghost or (grab.held and not grab.in_hand):
+func _sync_slot() -> void:
+	if grab.hand_slot < 0:
 		return
-	grab.active = false
-	var old := grab
-	grab = other_hand
-	other_hand = old
-	grab.active = true
-	placement.grab = grab
-	notify_player("Левая рука" if grab.left else "Правая рука")
+	var stack := pack.at(grab.hand_slot)
+	if not stack or stack.items.back() != grab.held:
+		grab.clear_hand()
+		active_slot = -1
+
+
+func _select_slot(index: int) -> void:
+	if placement.ghost:
+		return
+	if grab.hand_slot == index and grab.held:
+		return
+	if grab.hand_slot >= 0:
+		grab.clear_hand()
+	elif grab.held:
+		if grab.held.get("item_data") and grab.held.item_data.actions & Actions.COLLECT:
+			# Don't fill the empty slot the player just chose.
+			var preferred := -1
+			for i in pack.capacity:
+				if i != index and not pack.at(i):
+					preferred = i
+					break
+			if preferred == -1 and not pack.at(index):
+				grab.release()
+			elif not collect(grab.held, preferred):
+				return
+		else:
+			grab.release()
+		if grab.held:
+			notify_player("Нет места для предмета")
+			return
+	active_slot = index
+	var stack := pack.at(index)
+	if stack:
+		grab.take(stack.items.back(), false, false, index)
+	inventory_ui.refresh()
+
+
+func _scroll_hotbar(event: InputEventMouseButton) -> bool:
+	if not event.pressed or event.button_index not in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		return false
+	if inventory_ui.opened or action_menu.visible or placement.ghost or inspect_view.visible or not _panel.is_empty():
+		return false
+	if grab.held and not grab.in_hand:
+		return false
+	# Multiple wheel ticks can arrive before the next physics frame.
+	var current := _pending_slot if _pending_action == "select" and _pending_slot >= 0 else active_slot
+	var step := 1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1
+	if current < 0 or current >= 9:
+		current = -1 if step > 0 else 0
+	var index := posmod(current + step, 9)
+	inventory_ui.select(index)
+	request_slot(index, "select")
+	return true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -58,13 +105,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
+	if event is InputEventMouseButton and _scroll_hotbar(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		_menu_requested = event.pressed
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_drag_requested = event.pressed and not grab.held
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode == KEY_X:
-			switch_hand()
 		if event.physical_keycode == KEY_E:
 			_requested = true
 		if event.physical_keycode == KEY_G:
@@ -186,7 +234,7 @@ func _interact(requested: bool) -> String:
 	if can_drag:
 		text += "   [ЛКМ] Тащить"
 	if grab.held:
-		text += "\n[Q] Разместить   [X] Сменить руку"
+		text += "\n[Q] Разместить"
 	return text
 
 
@@ -194,7 +242,13 @@ func _append_options(options: Array[Dictionary], actions: Actions, held: bool) -
 	var choices := actions.choices(grab.held != null, held)
 	for action in choices:
 		var id := "%d/%d/%d" % [actions.get_instance_id(), action, int(held)]
-		options.append({"id": id, "label": choices[action], "run": actions.perform.bind(action, self)})
+		var run := actions.perform.bind(action, self)
+		if held and grab.hand_slot >= 0:
+			if action == Actions.COLLECT:
+				choices[action] = "Убрать"
+			elif action in [Actions.CONSUME, Actions.FILL, Actions.USE, Actions.READ, Actions.POWER]:
+				run = _inventory_action.bind(grab.hand_slot, "use/" + str(action))
+		options.append({"id": id, "label": choices[action], "run": run})
 
 
 func notify_player(message: String) -> void:
@@ -209,6 +263,11 @@ func show_text(title: String, message: String) -> void:
 
 
 func collect(item, preferred := -1) -> bool:
+	if grab.held == item and grab.hand_slot >= 0:
+		grab.clear_hand()
+		active_slot = -1
+		inventory_ui.refresh()
+		return true
 	var storage = item.get_node("Actions").storage
 	if storage and not storage.stacks.is_empty():
 		notify_player("Сначала освободите контейнер")
@@ -219,7 +278,6 @@ func collect(item, preferred := -1) -> bool:
 		return false
 	if grab.held == item:
 		grab.clear_hand()
-		grab.hand_slot = -1
 	var actions = item.get_node("Actions")
 	actions.play_sound(item.item_data.pickup_sound)
 	actions.store()
@@ -235,8 +293,10 @@ func request_slot(index: int, action: String) -> void:
 
 func _inventory_action(index: int, action: String) -> void:
 	var stack := pack.at(index)
-	if action == "quick" and grab.held and index == grab.hand_slot:
-		collect(grab.held, index)
+	if action in ["quick", "equip", "select"]:
+		_select_slot(index)
+		if action != "select":
+			inventory_ui.set_open(false)
 		return
 	if not stack:
 		notify_player("Ячейка пуста")
@@ -244,8 +304,6 @@ func _inventory_action(index: int, action: String) -> void:
 	var body: RigidBody3D = stack.items.back()
 	var state := body.get_node("Actions") as Actions
 	var flags := state.data.actions
-	if action == "quick":
-		action = "equip" if flags & (Actions.HAND | Actions.MOVE) else "use"
 	var requested_kind := 0
 	if action.begins_with("use/"):
 		requested_kind = action.trim_prefix("use/").to_int()
@@ -262,24 +320,6 @@ func _inventory_action(index: int, action: String) -> void:
 			else:
 				pack.take(index)
 				state.restore()
-		"equip":
-			if _seat or (flags & (Actions.HAND | Actions.MOVE)) == 0:
-				notify_player("Сейчас нельзя взять предмет")
-				return
-			if grab.held:
-				if not grab.held.get("item_data") or not (grab.held.item_data.actions & Actions.COLLECT):
-					notify_player("Сначала освободите руки")
-					return
-			# Free the destination first so swaps also work with a full backpack.
-			pack.take(index)
-			if grab.held and not collect(grab.held, grab.hand_slot):
-				pack.add(body, index)
-				return
-			state.restore()
-			inventory_ui.set_open(false)
-			grab.take(body)
-			grab.hand_slot = index
-			inventory_ui.refresh()
 		"use":
 			var choices := state.choices(true, true)
 			for kind in [Actions.CONSUME, Actions.FILL, Actions.USE, Actions.READ, Actions.POWER]:
@@ -305,10 +345,10 @@ func _inventory_action(index: int, action: String) -> void:
 
 
 func remove_item(item) -> void:
+	if grab.held == item and grab.hand_slot >= 0:
+		pack.take(grab.hand_slot)
 	if grab.held == item:
 		grab.clear_hand()
-	if other_hand.held == item:
-		other_hand.clear_hand()
 	item.queue_free()
 
 
@@ -316,8 +356,6 @@ func has_key(code: String) -> bool:
 	if code.is_empty():
 		return false
 	if grab.held and grab.held.get("item_data") and grab.held.item_data.item_id == code:
-		return true
-	if other_hand.held and other_hand.held.item_data.item_id == code:
 		return true
 	for stack in pack.stacks:
 		if stack.items[0].item_data.item_id == code:
@@ -330,9 +368,6 @@ func install(code: String) -> bool:
 		return false
 	if grab.held and grab.held.get("item_data") and grab.held.item_data.item_id == code:
 		remove_item(grab.held)
-		return true
-	if other_hand.held and other_hand.held.item_data.item_id == code:
-		remove_item(other_hand.held)
 		return true
 	for stack in pack.stacks:
 		if stack.items[0].item_data.item_id == code:

@@ -124,8 +124,8 @@ func _input(event: InputEvent) -> void:
 		set_open(not opened)
 	elif code >= KEY_1 and code <= KEY_9:
 		select(code - KEY_1)
-		if not opened:
-			execute("quick")
+		if not container:
+			execute("select")
 	elif opened:
 		match code:
 			KEY_Q: execute("single" if container else "drop")

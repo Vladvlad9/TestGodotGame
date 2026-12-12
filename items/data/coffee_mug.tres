@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://vvd4jbo8o4oq"]
 
-[ext_resource type="AudioStream" path="res://items/audio/pickup.tres" id="sound_pickup"]
-[ext_resource type="AudioStream" path="res://items/audio/impact.tres" id="sound_impact"]
-[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
-[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://bgwu77s84dm4o" path="res://items/item_data.gd" id="1_data"]
 [ext_resource type="PackedScene" uid="uid://dlrjwnd4f3b1l" path="res://models/mug.glb" id="6_7mycd"]
+[ext_resource type="AudioStream" path="res://items/audio/impact.tres" id="sound_impact"]
+[ext_resource type="AudioStream" path="res://items/audio/pickup.tres" id="sound_pickup"]
+[ext_resource type="AudioStream" path="res://items/audio/use.tres" id="sound_use"]
 
 [sub_resource type="StandardMaterial3D" id="Water"]
 albedo_color = Color(0.13, 0.65, 0.84, 1)
@@ -19,19 +19,18 @@ height = 0.002
 [resource]
 script = ExtResource("1_data")
 item_id = "coffee_mug"
+item_name = "Кружка"
+description = "Бирюзовая керамическая кружка."
+weight_kg = 0.3
+price = 15
+actions = 2497
 category = "Посуда"
 max_durability = 50
 pickup_sound = ExtResource("sound_pickup")
 drop_sound = ExtResource("sound_impact")
 use_sound = ExtResource("sound_use")
-weight_kg = 0.3
-price = 15
 model = ExtResource("6_7mycd")
 model_size = 0.15
-actions = 2497
-item_name = "Кружка"
-description = "Бирюзовая керамическая кружка."
 color = Color(0.1, 0.55, 0.95, 1)
-capacity_ml = 300
 liquid_mesh = SubResource("WaterSurface")
 liquid_offset = Vector3(-0.0225, 0.041, 0)

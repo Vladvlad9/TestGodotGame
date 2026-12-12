@@ -127,7 +127,11 @@ func finish(place: bool) -> void:
 	grab.placing = false
 	if place:
 		var target := ghost.global_transform
+		var slot: int = grab.hand_slot
 		grab.clear_hand()
+		if slot >= 0:
+			$"../Interaction".pack.take(slot)
+			body.get_node("Actions").restore()
 		body.global_transform = target
 		body.linear_velocity = Vector3.ZERO
 		body.angular_velocity = Vector3.ZERO

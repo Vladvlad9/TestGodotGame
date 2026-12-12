@@ -35,6 +35,8 @@ func run() -> void:
 	second.item_data = block.item_data
 	scene.add_child(second)
 	assert(player.collect(second))
+	player._inventory_action(1, "quick")
+	assert(player.grab.held == mug and pack.at(1))
 	chest.perform(Actions.OPEN, player)
 	await process_frame
 	assert(ui.opened and ui.slots.size() == 45 and ui.container == chest)
@@ -45,6 +47,7 @@ func run() -> void:
 	storage.max_weight = 50
 	ui.slots[27]._drop_data(Vector2.ZERO,1)
 	assert(storage.at(0).items.front() == mug and not pack.at(1))
+	assert(not player.grab.held and not mug.visible)
 	ui.move_slot(2,27)
 	assert(pack.at(2).items.size() == 2 and storage.at(0).items.front() == mug)
 	ui.select(2)

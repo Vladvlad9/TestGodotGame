@@ -3,9 +3,7 @@ extends Node
 @export var throw_speed := 9.0
 @onready var camera: Camera3D = get_parent()
 
-@export var left := false
-@onready var hand: Marker3D = camera.get_node("LeftHand" if left else "Hand")
-@onready var active := not left
+@onready var hand: Marker3D = camera.get_node("Hand")
 var placing := false
 var hand_slot := -1
 var _start: Transform3D
@@ -19,12 +17,13 @@ var distance := 1.65
 var _turning := false
 
 
-func take(body: RigidBody3D, dragging := false, move_mode := false) -> void:
+func take(body: RigidBody3D, dragging := false, move_mode := false, slot := -1) -> void:
+	hand_slot = slot
 	var actions = body.get_node_or_null("Actions")
 	if actions:
 		actions.play_sound(actions.data.pickup_sound)
 	mouse_drag = dragging
-	in_hand = not move_mode and not dragging and body.is_in_group("hand_item")
+	in_hand = slot >= 0 or (not move_mode and not dragging and body.is_in_group("hand_item"))
 	if in_hand:
 		_layer = body.collision_layer
 		_mask = body.collision_mask
@@ -33,7 +32,9 @@ func take(body: RigidBody3D, dragging := false, move_mode := false) -> void:
 		body.collision_mask = 0
 		_start = body.global_transform
 		_elapsed = 0.0
-		if _start.origin.distance_to(hand.global_position) > 3.0:
+		if slot >= 0:
+			body.show()
+		if slot >= 0 or _start.origin.distance_to(hand.global_position) > 3.0:
 			_start = hand.global_transform.translated_local(Vector3(0,-0.26,0))
 	held = body
 	held.sleeping = false
@@ -44,18 +45,25 @@ func _process(delta: float) -> void:
 	if held and in_hand:
 		_elapsed = minf(_elapsed + delta, 0.26)
 		var t := smoothstep(0.0, 0.26, _elapsed)
-		var pose := _start.interpolate_with(hand.global_transform, t)
+		var target := hand.global_transform
+		var extent: Vector3 = held.get_node("Shape").shape.size
+		var depth := maxf(0.0, extent[extent.max_axis_index()] - 0.18)
+		target = target.translated_local(Vector3(0.48, -0.32, -1.05) * depth)
+		var pose := _start.interpolate_with(target, t)
 		pose.origin.y += sin(t*PI)*0.07
 		held.global_transform = pose
 
 
 func clear_hand() -> void:
-	hand_slot = -1
-	if in_hand:
+	if hand_slot >= 0:
+		# The inventory still owns this body and its original collision settings.
+		held.hide()
+	elif in_hand:
 		held.collision_layer = _layer
 		held.collision_mask = _mask
 		held.freeze = false
 		held.sleeping = false
+	hand_slot = -1
 	in_hand = false
 	mouse_drag = false
 	held = null
@@ -77,7 +85,7 @@ func release(throw_item := false) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not active or placing or not held or in_hand or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if placing or not held or in_hand or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 	_handle_control(event)
 
